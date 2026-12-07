@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071522">
+
+    <title>G1027 | Fresnel Collimator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MAIN GAME APPLICATION -->
+    <main class="app-shell">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-mark">✦</div>
+
+                <div class="brand-info">
+                    <strong>FRESNEL COLLIMATOR</strong>
+                    <small>COASTAL LIGHTHOUSE EXPEDITION · G1027</small>
+                </div>
+
+            </div>
+
+            <div class="top-actions">
+
+                <span id="levelBadge" class="level-badge">
+                    LEVEL 1 · INTRO
+                </span>
+
+                <button
+                    id="soundBtn"
+                    class="icon-btn"
+                    type="button"
+                    aria-label="Toggle sound"
+                >
+                    ♪ SOUND ON
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- GAME CONTAINER -->
+        <section class="game-wrap">
+
+            <!-- GAME HUD -->
+            <section class="hud" aria-label="Game information">
+
+                <div class="hud-item">
+                    <small>LEVEL</small>
+                    <strong id="hudLevel">01 / 02</strong>
+                </div>
+
+                <div class="hud-item">
+                    <small>TIME LEFT</small>
+                    <strong id="timer">01:30</strong>
+                </div>
+
+                <div class="hud-item">
+                    <small>SCORE</small>
+                    <strong id="score">000000</strong>
+                </div>
+
+                <div class="hud-item wide">
+
+                    <small>BEAM ALIGNMENT</small>
+
+                    <div class="meter">
+                        <span id="alignmentMeter"></span>
+                    </div>
+
+                    <strong id="alignmentText">0%</strong>
+
+                </div>
+
+                <div class="hud-item">
+                    <small>TARGET</small>
+                    <strong id="targetStatus">LOCKED</strong>
+                </div>
+
+            </section>
+
+
+            <!-- GAME CANVAS AND OVERLAY -->
+            <div class="canvas-frame">
+
+                <canvas
+                    id="gameCanvas"
+                    width="1000"
+                    height="620"
+                    aria-label="Fresnel Collimator gameplay area"
+                >
+                    Your browser does not support HTML5 Canvas.
+                </canvas>
+
+
+                <!-- GAME NOTIFICATION -->
+                <div
+                    id="toast"
+                    class="toast"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- START / INSTRUCTIONS / RESULT OVERLAY -->
+                <section
+                    id="overlay"
+                    class="overlay"
+                    aria-label="Game screen"
+                >
+
+                    <div class="panel">
+
+                        <div
+                            id="panelEyebrow"
+                            class="eyebrow"
+                        >
+                            LIGHTHOUSE SYSTEM ONLINE
+                        </div>
+
+
+                        <h1 id="panelTitle">
+                            Fresnel<br>
+                            <em>Collimator</em>
+                        </h1>
+
+
+                        <p id="panelText">
+                            Guide a scattered beacon into a precise
+                            parallel beam. The coast is counting
+                            on your optics.
+                        </p>
+
+
+                        <div class="panel-actions">
+
+                            <button
+                                id="primaryBtn"
+                                class="primary-btn"
+                                type="button"
+                            >
+                                BEGIN EXPEDITION
+                                <span>→</span>
+                            </button>
+
+
+                            <button
+                                id="secondaryBtn"
+                                class="secondary-btn"
+                                type="button"
+                            >
+                                HOW TO PLAY
+                            </button>
+
+                        </div>
+
+
+                        <div class="panel-foot">
+
+                            <span>GAME G1027</span>
+                            <span>2 LEVELS</span>
+                            <span>ADVENTURE</span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- CONTROL INFORMATION -->
+            <section class="control-strip">
+
+                <div class="control-hint">
+
+                    <kbd>CLICK</kbd>
+                    Select / drag prism
+
+                    <kbd>A</kbd>
+                    <kbd>D</kbd>
+                    Rotate
+
+                    <kbd>W</kbd>
+                    <kbd>S</kbd>
+                    Beam width
+
+                </div>
+
+
+                <div class="control-hint">
+
+                    <kbd>SPACE</kbd>
+                    Test beam
+
+                    <kbd>P</kbd>
+                    Pause
+
+                    <kbd>R</kbd>
+                    Restart
+
+                    <kbd>ESC</kbd>
+                    Menu
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- GAME FOOTER -->
+        <footer class="footer">
+
+            <span>OPTICAL RESEARCH DIVISION</span>
+
+            <span>
+                ALIGN THE RAYS · FIND THE BEACON
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- GAME JAVASCRIPT -->
+    <script src="game.js"></script>
+
+</body>
+</html>

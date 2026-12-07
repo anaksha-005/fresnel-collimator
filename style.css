@@ -1,0 +1,1008 @@
+
+/* =========================================================
+   G1027 – FRESNEL COLLIMATOR
+   Complete Game Interface Styling
+   ========================================================= */
+
+/* -------------------------
+   1. GOOGLE FONTS
+-------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+
+/* -------------------------
+   2. ROOT VARIABLES
+-------------------------- */
+
+:root {
+    --background: #06121d;
+    --background-light: #0b1d2a;
+
+    --panel: #102a3b;
+    --panel-light: #16394b;
+
+    --cyan: #71e4f0;
+    --cyan-light: #b9f5f2;
+
+    --gold: #f6c978;
+    --gold-light: #ffe6a9;
+
+    --white: #e9f4f7;
+    --muted: #8ba6b5;
+
+    --red: #ff817c;
+    --green: #a4f4db;
+
+    --border: rgba(157, 204, 224, 0.17);
+
+    --shadow:
+        0 25px 80px rgba(0, 0, 0, 0.45);
+}
+
+
+/* -------------------------
+   3. GLOBAL RESET
+-------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at 50% -20%,
+            #17374a 0%,
+            #081925 48%,
+            #040c14 100%
+        );
+
+    color: var(--white);
+
+    font-family: 'Manrope', Arial, sans-serif;
+
+    display: grid;
+    place-items: center;
+
+    padding: 22px;
+
+    overflow-x: hidden;
+}
+
+
+/* -------------------------
+   4. MAIN APPLICATION
+-------------------------- */
+
+.app-shell {
+    width: min(1180px, 100%);
+
+    margin: auto;
+}
+
+
+/* -------------------------
+   5. HEADER
+-------------------------- */
+
+.topbar {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 0 2px 17px;
+}
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.brand-mark {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #397185;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #16394b,
+            #0b202e
+        );
+
+    color: var(--cyan);
+
+    font-size: 24px;
+
+    box-shadow:
+        0 0 25px rgba(59, 209, 229, 0.13);
+}
+
+.brand-info strong {
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.brand-info small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1.3px;
+
+    color: var(--muted);
+}
+
+
+/* -------------------------
+   6. HEADER ACTIONS
+-------------------------- */
+
+.top-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.level-badge {
+    padding: 10px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 30px;
+
+    background: #0c2130;
+
+    color: #c7e4ed;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+.icon-btn {
+    padding: 10px 14px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 30px;
+
+    background: #0c2130;
+
+    color: var(--cyan);
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.icon-btn:hover {
+    background: #17394b;
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 18px rgba(113, 228, 240, 0.13);
+}
+
+
+/* -------------------------
+   7. GAME CONTAINER
+-------------------------- */
+
+.game-wrap {
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid #284657;
+
+    border-radius: 18px;
+
+    background: #081824;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* -------------------------
+   8. GAME HUD
+-------------------------- */
+
+.hud {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    padding: 15px 19px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #0b1d2a,
+            #102737,
+            #0b1d2a
+        );
+
+    border-bottom: 1px solid var(--border);
+}
+
+.hud-item {
+    min-width: 78px;
+}
+
+.hud-item small {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--muted);
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1.4px;
+}
+
+.hud-item strong {
+    display: block;
+
+    color: #f2fbff;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 16px;
+
+    font-weight: 500;
+}
+
+
+/* Alignment meter */
+
+.hud-item.wide {
+    width: 220px;
+
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    gap: 5px 10px;
+}
+
+.hud-item.wide small {
+    grid-column: 1 / -1;
+}
+
+.meter {
+    width: 100%;
+
+    height: 7px;
+
+    overflow: hidden;
+
+    align-self: center;
+
+    border-radius: 20px;
+
+    background: #203c4b;
+}
+
+.meter span {
+    display: block;
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4cb9d1,
+            #a5f4dc
+        );
+
+    box-shadow:
+        0 0 12px rgba(113, 228, 240, 0.5);
+
+    transition: width 0.2s ease;
+}
+
+.hud-item.wide strong {
+    margin: 0;
+
+    font-size: 12px;
+}
+
+
+/* -------------------------
+   9. CANVAS AREA
+-------------------------- */
+
+.canvas-frame {
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #081a27;
+}
+
+#gameCanvas {
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 1000 / 620;
+
+    background: #081a27;
+
+    touch-action: none;
+}
+
+
+/* -------------------------
+   10. GAME OVERLAY
+-------------------------- */
+
+.overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 10;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(6, 21, 33, 0.88),
+            rgba(6, 21, 33, 0.63)
+        );
+
+    backdrop-filter: blur(4px);
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* -------------------------
+   11. OVERLAY PANEL
+-------------------------- */
+
+.panel {
+    width: min(480px, 92%);
+
+    padding: 36px 38px;
+
+    border: 1px solid rgba(113, 228, 240, 0.23);
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16, 42, 59, 0.97),
+            rgba(9, 26, 40, 0.98)
+        );
+
+    box-shadow:
+        0 20px 65px rgba(0, 0, 0, 0.5),
+        inset 0 1px rgba(255, 255, 255, 0.04);
+
+    animation: panelAppear 0.45s ease;
+}
+
+@keyframes panelAppear {
+    from {
+        opacity: 0;
+
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* -------------------------
+   12. PANEL TYPOGRAPHY
+-------------------------- */
+
+.eyebrow {
+    color: var(--cyan);
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.panel h1 {
+    margin: 16px 0;
+
+    color: var(--white);
+
+    font-size: clamp(35px, 5vw, 56px);
+
+    font-weight: 800;
+
+    line-height: 1.02;
+
+    letter-spacing: -2px;
+}
+
+.panel h1 em {
+    color: var(--gold);
+
+    font-family: 'Playfair Display', serif;
+
+    font-weight: 600;
+}
+
+.panel p {
+    max-width: 390px;
+
+    color: #abc1cc;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* -------------------------
+   13. PANEL BUTTONS
+-------------------------- */
+
+.panel-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 11px;
+
+    margin-top: 25px;
+}
+
+.primary-btn,
+.secondary-btn {
+    min-height: 44px;
+
+    padding: 13px 18px;
+
+    border-radius: 8px;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.primary-btn {
+    border: 1px solid var(--cyan);
+
+    background:
+        linear-gradient(
+            135deg,
+            #8af0ed,
+            #5ac9dc
+        );
+
+    color: #08202a;
+
+    box-shadow:
+        0 6px 24px rgba(98, 217, 229, 0.2);
+}
+
+.primary-btn span {
+    margin-left: 12px;
+
+    font-size: 16px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 30px rgba(98, 217, 229, 0.32);
+}
+
+.secondary-btn {
+    border: 1px solid #426175;
+
+    background: #1b394a;
+
+    color: #d4e8ef;
+}
+
+.secondary-btn:hover {
+    transform: translateY(-3px);
+
+    background: #254d61;
+
+    border-color: var(--cyan);
+}
+
+
+/* -------------------------
+   14. PANEL FOOTER
+-------------------------- */
+
+.panel-foot {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    margin-top: 28px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border);
+
+    color: #7292a2;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+/* -------------------------
+   15. NOTIFICATION TOAST
+-------------------------- */
+
+.toast {
+    position: absolute;
+
+    top: 16px;
+
+    left: 50%;
+
+    z-index: 20;
+
+    padding: 10px 16px;
+
+    border: 1px solid #5f9cad;
+
+    border-radius: 8px;
+
+    background: rgba(11, 40, 56, 0.95);
+
+    color: #dffaff;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 0.7px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    transform: translate(-50%, -10px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+}
+
+
+/* -------------------------
+   16. CONTROL STRIP
+-------------------------- */
+
+.control-strip {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+
+    padding: 14px 18px;
+
+    background: #0a1b27;
+
+    border-top: 1px solid var(--border);
+}
+
+.control-hint {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    color: #9ab1bd;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 9px;
+}
+
+
+/* -------------------------
+   17. KEYBOARD BUTTONS
+-------------------------- */
+
+kbd {
+    display: inline-block;
+
+    min-width: 23px;
+
+    padding: 4px 6px;
+
+    border: 1px solid #315568;
+
+    border-radius: 5px;
+
+    background: #173344;
+
+    color: #d9edf3;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 9px;
+
+    text-align: center;
+
+    box-shadow:
+        0 2px 0 #091a26;
+}
+
+
+/* -------------------------
+   18. FOOTER
+-------------------------- */
+
+.footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 15px 3px;
+
+    color: #7795a4;
+
+    font-family: 'DM Mono', monospace;
+
+    font-size: 9px;
+
+    letter-spacing: 1.2px;
+}
+
+
+/* -------------------------
+   19. SCROLLBAR
+-------------------------- */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #06121d;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+
+    background: #315568;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4c8297;
+}
+
+
+/* -------------------------
+   20. FOCUS AND ACCESSIBILITY
+-------------------------- */
+
+button:focus-visible {
+    outline: 2px solid var(--gold);
+
+    outline-offset: 4px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+::selection {
+    background: rgba(113, 228, 240, 0.3);
+
+    color: white;
+}
+
+
+/* -------------------------
+   21. RESPONSIVE TABLET
+-------------------------- */
+
+@media (max-width: 850px) {
+
+    body {
+        padding: 14px;
+    }
+
+    .hud {
+        gap: 10px;
+
+        flex-wrap: wrap;
+    }
+
+    .hud-item.wide {
+        width: 180px;
+    }
+
+    .control-strip {
+        justify-content: flex-start;
+    }
+
+}
+
+
+/* -------------------------
+   22. RESPONSIVE MOBILE
+-------------------------- */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .brand-mark {
+        width: 38px;
+
+        height: 38px;
+
+        font-size: 20px;
+    }
+
+    .brand-info strong {
+        font-size: 10px;
+
+        letter-spacing: 1px;
+    }
+
+    .brand-info small {
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+    }
+
+    .level-badge {
+        display: none;
+    }
+
+    .icon-btn {
+        padding: 8px 10px;
+
+        font-size: 8px;
+    }
+
+    .game-wrap {
+        border-radius: 12px;
+    }
+
+    .hud {
+        padding: 11px 9px;
+
+        gap: 12px;
+    }
+
+    .hud-item {
+        min-width: 58px;
+    }
+
+    .hud-item small {
+        font-size: 8px;
+    }
+
+    .hud-item strong {
+        font-size: 12px;
+    }
+
+    .hud-item.wide {
+        width: 125px;
+    }
+
+    .panel {
+        width: 95%;
+
+        padding: 23px 20px;
+    }
+
+    .panel h1 {
+        font-size: 35px;
+    }
+
+    .panel p {
+        font-size: 12px;
+    }
+
+    .panel-actions {
+        gap: 8px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 11px 12px;
+
+        font-size: 9px;
+    }
+
+    .panel-foot {
+        gap: 12px;
+
+        font-size: 8px;
+    }
+
+    .control-strip {
+        padding: 11px 9px;
+
+        gap: 10px;
+    }
+
+    .control-hint {
+        font-size: 8px;
+
+        gap: 4px;
+    }
+
+    kbd {
+        min-width: 20px;
+
+        padding: 3px 4px;
+
+        font-size: 8px;
+    }
+
+    .footer {
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+    }
+
+}
+
+
+/* -------------------------
+   23. SMALL MOBILE
+-------------------------- */
+
+@media (max-width: 380px) {
+
+    .brand-info small {
+        display: none;
+    }
+
+    .hud {
+        gap: 8px;
+    }
+
+    .hud-item.wide {
+        width: 105px;
+    }
+
+    .panel h1 {
+        font-size: 30px;
+    }
+
+    .panel-foot {
+        gap: 8px;
+    }
+
+}
