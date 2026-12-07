@@ -686,9 +686,7 @@ function evaluateOpticalMilestones() {
   }
 }
 
-/* =========================================================
-   BEACON IGNITION & LEVEL COMPLETION
-   ========================================================= */
+
 function fireBeam() {
   if (!game.started || game.paused || game.finished || game.transitioning) return;
 
