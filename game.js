@@ -926,7 +926,7 @@ function showBanner(msg, tone = "gold") {
 
 
 function update(delta) {
-  // Subtle ambient dust motion even on menu
+  
   ambientDust.forEach((d) => {
     d.x += d.vx * delta;
     d.y += d.vy * delta;
