@@ -635,7 +635,7 @@ function traceOpticalSystem() {
 
   game.accuracy = liveEval.total;
 
-  // Generate helpful diagnostic guidance
+  
   if (game.beamWidth > 14 && liveEval.passedAllCount < CONFIG.rayCount) {
     optics.diagnostic = "Outer rays clip prism edges — narrow beam width (Q / −).";
   } else if (liveEval.passedAllCount < CONFIG.rayCount) {
