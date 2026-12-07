@@ -1,4 +1,4 @@
-# G1027 – Fresnel Collimator:
+# G1027 – Fresnel Collimator
 
 A 2D lighthouse adventure puzzle game where players adjust optical prisms, align light rays, and overcome challenging visibility conditions.
 
