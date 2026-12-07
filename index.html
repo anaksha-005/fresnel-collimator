@@ -2,376 +2,507 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07131d">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eee8d8">
 
-  <title>Fresnel Collimator | Lighthouse Operations</title>
+    <meta
+        name="description"
+        content="G1027 Fresnel Collimator - A lighthouse optical alignment adventure."
+    >
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>G1027 | Fresnel Collimator</title>
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <div class="atmosphere"></div>
+<div class="game-shell">
 
-  <main class="command-center">
-
-    <!-- TOP NAVIGATION -->
+    <!-- HEADER -->
     <header class="topbar">
 
-      <div class="brand">
-        <div class="brand-symbol">
-          <span>F</span>
+        <div class="brand">
+            <div class="brand-mark">FC</div>
+
+            <div>
+                <h1>FRESNEL COLLIMATOR</h1>
+                <p>COASTAL OPTICAL RESEARCH STATION</p>
+            </div>
         </div>
 
-        <div class="brand-copy">
-          <h1>FRESNEL <span>COLLIMATOR</span></h1>
-          <p>COASTAL OPTICAL RESEARCH STATION</p>
-        </div>
-      </div>
-
-      <div class="topbar-center">
-        <span class="system-indicator"></span>
-        <span>LIGHTHOUSE SYSTEM ONLINE</span>
-      </div>
-
-      <div class="topbar-right">
-        <div class="mission-code">
-          <small>MISSION ID</small>
-          <strong>G1027</strong>
+        <div class="header-meta">
+            <span class="live-dot"></span>
+            OPTICAL EXPERIMENT G1027
         </div>
 
-        <button id="soundBtn" class="sound-button" type="button">
-          SOUND ON
+        <button
+            id="soundBtn"
+            class="sound-btn"
+            type="button"
+            aria-pressed="false"
+        >
+            SOUND OFF
         </button>
-      </div>
 
     </header>
 
     <!-- MAIN CONTENT -->
-    <section class="mission-layout">
+    <main>
 
-      <!-- LEFT MISSION PANEL -->
-      <aside class="mission-panel">
+        <!-- INTRODUCTION -->
+        <section class="intro-row">
 
-        <div class="panel-label">
-          <span class="label-line"></span>
-          MISSION BRIEFING
-        </div>
+            <div>
+                <div class="eyebrow">
+                    LIGHTHOUSE ENGINEERING / FIELD EXPERIMENT
+                </div>
 
-        <div class="mission-number">01</div>
+                <h2>Master the path of light.</h2>
 
-        <h2>RESTORE THE<br><span>BEACON.</span></h2>
-
-        <p class="mission-description">
-          The coastal lighthouse has lost its optical focus.
-          Redirect the scattered light through the prism
-          assemblies and restore a parallel beam.
-        </p>
-
-        <div class="mission-divider"></div>
-
-        <div class="mission-objective">
-          <small>PRIMARY OBJECTIVE</small>
-          <strong>COLLIMATE THE BEAM</strong>
-          <p>Align the outgoing rays with the target aperture.</p>
-        </div>
-
-        <div class="mission-objective">
-          <small>OPERATIONAL CHALLENGE</small>
-          <strong id="levelChallenge">PRISM CALIBRATION</strong>
-          <p id="levelDescription">
-            Adjust two optical nodes to achieve perfect alignment.
-          </p>
-        </div>
-
-        <div class="mission-status">
-          <span class="status-dot"></span>
-          <span id="missionStatus">AWAITING CALIBRATION</span>
-        </div>
-
-        <div class="level-selector">
-          <small>SELECT OPERATION</small>
-
-          <button id="levelOneBtn" class="level-option active" type="button">
-            <span class="level-index">01</span>
-            <span class="level-name">
-              <strong>BEACON CALIBRATION</strong>
-              <small>INTRODUCTORY MISSION</small>
-            </span>
-            <span class="level-state">ACTIVE</span>
-          </button>
-
-          <button id="levelTwoBtn" class="level-option" type="button">
-            <span class="level-index">02</span>
-            <span class="level-name">
-              <strong>FOGBOUND LIGHTHOUSE</strong>
-              <small>ADVANCED MISSION</small>
-            </span>
-            <span class="level-state">LOCKED</span>
-          </button>
-        </div>
-
-      </aside>
-
-      <!-- CENTRAL GAME STATION -->
-      <section class="game-station">
-
-        <div class="station-heading">
-
-          <div>
-            <span class="station-kicker">OPTICAL NAVIGATION SYSTEM</span>
-            <h2>BEACON CONTROL <span>/</span> <span id="hudLevel">LEVEL 01</span></h2>
-          </div>
-
-          <div class="live-status">
-            <span class="live-dot"></span>
-            LIVE FEED
-          </div>
-
-        </div>
-
-        <!-- GAME HUD -->
-        <div class="telemetry-bar">
-
-          <div class="telemetry-item">
-            <small>TIME REMAINING</small>
-            <strong id="timer">01:40</strong>
-          </div>
-
-          <div class="telemetry-item">
-            <small>MISSION SCORE</small>
-            <strong id="score">000000</strong>
-          </div>
-
-          <div class="telemetry-item alignment-telemetry">
-            <small>BEAM ALIGNMENT</small>
-            <strong id="alignmentText">0%</strong>
-          </div>
-
-          <div class="telemetry-item">
-            <small>TARGET STATUS</small>
-            <strong id="targetStatus">NOT LOCKED</strong>
-          </div>
-
-        </div>
-
-        <!-- ALIGNMENT METER -->
-        <div class="alignment-track">
-          <div id="alignmentMeter" class="alignment-fill"></div>
-        </div>
-
-        <!-- CANVAS AREA -->
-        <div class="canvas-container">
-
-          <div class="canvas-top-label">
-            <span>CAMERA 01 / LIGHTHOUSE OPTICS</span>
-            <span>1000 × 620</span>
-          </div>
-
-          <canvas
-            id="gameCanvas"
-            width="1000"
-            height="620"
-            aria-label="Fresnel Collimator lighthouse optical puzzle game"
-          >
-            Your browser does not support HTML5 Canvas.
-          </canvas>
-
-          <div class="canvas-bottom-label">
-            <span>COASTAL SECTOR 07</span>
-            <span id="environmentStatus">CLEAR VISIBILITY</span>
-          </div>
-
-          <div id="toast" class="toast" aria-live="polite"></div>
-
-        </div>
-
-        <!-- GAME CONTROLS -->
-        <div class="control-console">
-
-          <div class="console-heading">
-            <span>OPTICAL ADJUSTMENT CONSOLE</span>
-            <span>MANUAL CONTROL</span>
-          </div>
-
-          <div class="console-controls">
-
-            <div class="control-group">
-              <span class="control-label">PRISM SELECTION</span>
-              <div class="control-buttons">
-                <button id="selectPrismOne" type="button" class="control-button selected">
-                  NODE 01
-                </button>
-                <button id="selectPrismTwo" type="button" class="control-button">
-                  NODE 02
-                </button>
-              </div>
+                <p>
+                    Align the beacon-prism assemblies. Transform scattered
+                    rays into a narrow parallel beam and guide it through
+                    the distant target aperture.
+                </p>
             </div>
 
-            <div class="control-group">
-              <span class="control-label">BEAM SYSTEM</span>
-              <button id="beamToggleBtn" type="button" class="control-button beam-button">
-                BEAM ON
-              </button>
+            <div class="mission-stamp">
+                <span>MISSION</span>
+                <strong>G1027</strong>
+                <span>ADVENTURE / HARD</span>
             </div>
 
-            <div class="control-group">
-              <span class="control-label">MISSION CONTROL</span>
-              <div class="control-buttons">
-                <button id="pauseBtn" type="button" class="control-button">
-                  PAUSE
-                </button>
-                <button id="restartBtn" type="button" class="control-button">
-                  RESTART
-                </button>
-              </div>
-            </div>
+        </section>
 
-          </div>
+        <!-- GAME LAYOUT -->
+        <section class="mission-layout">
 
-        </div>
+            <!-- LEFT PANEL -->
+            <aside class="side-panel">
 
-      </section>
+                <div class="panel-heading">
+                    <span>01 / FIELD NOTES</span>
+                    <span class="small-symbol">✦</span>
+                </div>
 
-      <!-- RIGHT TECHNICAL PANEL -->
-      <aside class="technical-panel">
+                <!-- LEVEL 1 -->
+                <div
+                    class="level-card active"
+                    id="levelOneCard"
+                >
 
-        <div class="panel-label">
-          <span class="label-line"></span>
-          OPTICAL TELEMETRY
-        </div>
+                    <span class="level-number">
+                        LEVEL 01
+                    </span>
 
-        <div class="technical-heading">
-          <h3>PRISM<br>DIAGNOSTICS</h3>
-          <span class="technical-icon">◈</span>
-        </div>
+                    <h3>Beacon Calibration</h3>
 
-        <div class="diagnostic-card">
-          <div class="diagnostic-title">
-            <span>NODE 01</span>
-            <span class="node-indicator"></span>
-          </div>
+                    <p>
+                        Align the two optical prisms in clear
+                        atmospheric conditions.
+                    </p>
 
-          <div class="diagnostic-value">
-            <strong id="prismOneAngle">-13°</strong>
-            <small>ROTATION</small>
-          </div>
+                    <button
+                        id="levelOneBtn"
+                        class="text-button"
+                        type="button"
+                    >
+                        OPEN LEVEL 01 →
+                    </button>
 
-          <div class="diagnostic-note">PRIMARY REFRACTION UNIT</div>
-        </div>
+                </div>
 
-        <div class="diagnostic-card">
-          <div class="diagnostic-title">
-            <span>NODE 02</span>
-            <span class="node-indicator"></span>
-          </div>
+                <!-- LEVEL 2 -->
+                <div
+                    class="level-card locked"
+                    id="levelTwoCard"
+                >
 
-          <div class="diagnostic-value">
-            <strong id="prismTwoAngle">+9°</strong>
-            <small>ROTATION</small>
-          </div>
+                    <span class="level-number">
+                        LEVEL 02
+                    </span>
 
-          <div class="diagnostic-note">SECONDARY REFRACTION UNIT</div>
-        </div>
+                    <h3>The Fog Front</h3>
 
-        <div class="technical-divider"></div>
+                    <p>
+                        Navigate moving refraction bands and restricted
+                        spotlight visibility.
+                    </p>
 
-        <div class="system-readout">
-          <small>OUTPUT CONDITION</small>
-          <strong id="outputCondition">SCATTERED RAYS</strong>
-        </div>
+                    <button
+                        id="levelTwoBtn"
+                        class="text-button"
+                        type="button"
+                        disabled
+                    >
+                        LOCKED
+                    </button>
 
-        <div class="system-readout">
-          <small>APERTURE RESPONSE</small>
-          <strong id="apertureResponse">WAITING</strong>
-        </div>
+                </div>
 
-        <div class="system-readout">
-          <small>ENVIRONMENT</small>
-          <strong id="environmentReadout">CLEAR</strong>
-        </div>
+                <!-- CONTROLS -->
+                <div class="instructions">
 
-        <div class="technical-tip">
-          <span>FIELD NOTE</span>
-          <p>
-            A collimated beam travels in parallel rays.
-            Adjust both prism nodes until the beam enters
-            the target aperture.
-          </p>
-        </div>
+                    <div class="panel-heading">
+                        FIELD INSTRUCTIONS
+                    </div>
 
-      </aside>
+                    <p>
+                        <kbd>DRAG</kbd>
+                        Move a prism assembly
+                    </p>
 
-    </section>
+                    <p>
+                        <kbd>A</kbd>
+                        <kbd>D</kbd>
+                        Rotate selected prism
+                    </p>
 
-    <!-- BOTTOM CONTROL GUIDE -->
-    <footer class="bottom-bar">
+                    <p>
+                        <kbd>1</kbd>
+                        <kbd>2</kbd>
+                        Select prism
+                    </p>
 
-      <div class="keyboard-guide">
-        <span class="guide-title">CONTROL GUIDE</span>
+                    <p>
+                        <kbd>SPACE</kbd>
+                        Switch beacon on/off
+                    </p>
 
-        <span><kbd>DRAG</kbd> MOVE NODE</span>
-        <span><kbd>A</kbd> <kbd>D</kbd> ROTATE</span>
-        <span><kbd>W</kbd> <kbd>S</kbd> BEAM WIDTH</span>
-        <span><kbd>SPACE</kbd> BEAM</span>
-        <span><kbd>P</kbd> PAUSE</span>
-        <span><kbd>R</kbd> RESTART</span>
-      </div>
+                    <p>
+                        <kbd>P</kbd>
+                        Pause / resume
+                    </p>
 
-      <div class="footer-credit">
-        FRESNEL COLLIMATOR <span>•</span> OPTICAL OPERATIONS DIVISION
-      </div>
+                    <p>
+                        <kbd>R</kbd>
+                        Restart level
+                    </p>
+
+                    <p>
+                        <kbd>ESC</kbd>
+                        Main menu
+                    </p>
+
+                </div>
+
+            </aside>
+
+            <!-- CENTRAL GAME AREA -->
+            <section class="workbench">
+
+                <!-- GAME HEADER -->
+                <div class="workbench-top">
+
+                    <div>
+                        <span class="eyebrow">
+                            OPTICAL WORKBENCH
+                        </span>
+
+                        <h3 id="currentLevelName">
+                            MISSION NOT STARTED
+                        </h3>
+                    </div>
+
+                    <div class="timer-box">
+
+                        <span>REMAINING TIME</span>
+
+                        <strong id="timer">
+                            --:--
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- CANVAS -->
+                <div class="canvas-frame">
+
+                    <canvas
+                        id="gameCanvas"
+                        width="1100"
+                        height="610"
+                        aria-label="Fresnel Collimator optical puzzle game"
+                    >
+                        Your browser does not support HTML5 Canvas.
+                    </canvas>
+
+                    <div
+                        id="toast"
+                        class="toast"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+                <!-- ALIGNMENT AND SCORE -->
+                <div class="instrument-strip">
+
+                    <div>
+                        <span>ALIGNMENT</span>
+                        <strong id="alignmentText">0%</strong>
+                    </div>
+
+                    <div class="alignment-track">
+                        <div id="alignmentMeter"></div>
+                    </div>
+
+                    <div>
+                        <span>MISSION SCORE</span>
+                        <strong id="score">00000</strong>
+                    </div>
+
+                </div>
+
+                <!-- PRISM CONTROLS -->
+                <div class="control-area">
+
+                    <div class="control-heading">
+
+                        <span>
+                            02 / PRISM ADJUSTMENT
+                        </span>
+
+                        <span id="selectedLabel">
+                            PRISM 01 SELECTED
+                        </span>
+
+                    </div>
+
+                    <div class="control-grid">
+
+                        <button
+                            id="selectPrismOne"
+                            class="control-btn selected"
+                            type="button"
+                        >
+                            <span>PRISM 01</span>
+                            <strong id="prismOneAngle">-18°</strong>
+                        </button>
+
+                        <button
+                            id="selectPrismTwo"
+                            class="control-btn"
+                            type="button"
+                        >
+                            <span>PRISM 02</span>
+                            <strong id="prismTwoAngle">+14°</strong>
+                        </button>
+
+                        <button
+                            id="rotateLeft"
+                            class="action-btn"
+                            type="button"
+                        >
+                            ROTATE −
+                        </button>
+
+                        <button
+                            id="rotateRight"
+                            class="action-btn"
+                            type="button"
+                        >
+                            ROTATE +
+                        </button>
+
+                        <button
+                            id="beamToggleBtn"
+                            class="action-btn beam-btn"
+                            type="button"
+                        >
+                            BEAM ON
+                        </button>
+
+                    </div>
+
+                    <!-- BOTTOM BUTTONS -->
+                    <div class="bottom-controls">
+
+                        <button
+                            id="pauseBtn"
+                            class="secondary-btn"
+                            type="button"
+                        >
+                            PAUSE
+                        </button>
+
+                        <button
+                            id="restartBtn"
+                            class="secondary-btn"
+                            type="button"
+                        >
+                            RESTART LEVEL
+                        </button>
+
+                        <button
+                            id="menuBtn"
+                            class="secondary-btn"
+                            type="button"
+                        >
+                            MAIN MENU
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT PANEL -->
+            <aside class="side-panel diagnostics">
+
+                <div class="panel-heading">
+                    03 / INSTRUMENT READINGS
+                </div>
+
+                <div class="reading">
+
+                    <span>OUTPUT CONDITION</span>
+
+                    <strong id="outputCondition">
+                        NOT CALIBRATED
+                    </strong>
+
+                </div>
+
+                <div class="reading">
+
+                    <span>APERTURE RESPONSE</span>
+
+                    <strong id="apertureResponse">
+                        NO SIGNAL
+                    </strong>
+
+                </div>
+
+                <div class="reading">
+
+                    <span>ENVIRONMENT</span>
+
+                    <strong id="environmentReadout">
+                        NOT ACTIVE
+                    </strong>
+
+                </div>
+
+                <div class="reading">
+
+                    <span>BEACON STATUS</span>
+
+                    <strong id="missionStatus">
+                        STANDBY
+                    </strong>
+
+                </div>
+
+                <!-- CALIBRATION NOTE -->
+                <div class="calibration-note">
+
+                    <span class="note-icon">✧</span>
+
+                    <h4>CALIBRATION NOTE</h4>
+
+                    <p>
+                        Move both prism centres towards the optical axis.
+                        Rotate the prisms until the outgoing rays become
+                        parallel and reach the aperture.
+                    </p>
+
+                </div>
+
+                <!-- TARGET -->
+                <div class="target-reading">
+
+                    <span>TARGET STATUS</span>
+
+                    <strong id="targetStatus">
+                        AWAITING ALIGNMENT
+                    </strong>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <span>
+            OPTICAL ENGINEERING DIVISION
+        </span>
+
+        <span>
+            FRESNEL COLLIMATOR / G1027
+        </span>
+
+        <span>
+            FIELD SIMULATION
+        </span>
 
     </footer>
 
-  </main>
+</div>
 
-  <!-- GAME OVERLAY -->
-  <section id="overlay" class="overlay">
+<!-- GAME MENU / OVERLAY -->
+<div
+    id="overlay"
+    class="overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="panelTitle"
+>
 
-    <div class="overlay-panel">
+    <div class="overlay-card">
 
-      <div class="overlay-decoration">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+        <div class="overlay-symbol">
+            FC
+        </div>
 
-      <div class="overlay-kicker" id="panelEyebrow">
-        COASTAL OPTICS DIVISION
-      </div>
+        <span
+            id="panelEyebrow"
+            class="eyebrow"
+        >
+            COASTAL LIGHTHOUSE EXPERIMENT
+        </span>
 
-      <h2 id="panelTitle">FRESNEL<br>COLLIMATOR</h2>
+        <h2 id="panelTitle">
+            FRESNEL COLLIMATOR
+        </h2>
 
-      <p id="panelText">
-        Restore the lighthouse beacon by aligning its optical prism assemblies.
-      </p>
+        <p id="panelText">
+            Align the prism assemblies and guide the lighthouse beam
+            into the target aperture.
+        </p>
 
-      <div class="overlay-actions">
-        <button id="primaryBtn" class="primary-button" type="button">
-          START MISSION
+        <button
+            id="primaryBtn"
+            class="primary-btn"
+            type="button"
+        >
+            START LEVEL 1
         </button>
 
-        <button id="secondaryBtn" class="secondary-button" type="button">
-          HOW TO PLAY
+        <button
+            id="secondaryBtn"
+            class="secondary-btn overlay-secondary"
+            type="button"
+        >
+            HOW TO PLAY
         </button>
-      </div>
-
-      <div class="overlay-footer">
-        G1027 <span>•</span> LIGHTHOUSE OPERATIONS
-      </div>
 
     </div>
 
-  </section>
+</div>
 
-  <script src="game.js"></script>
+<!-- GAME SCRIPT -->
+<script src="game.js"></script>
 
 </body>
 </html>
