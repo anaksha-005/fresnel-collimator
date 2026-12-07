@@ -666,7 +666,7 @@ function evaluateOpticalMilestones() {
   traceOpticalSystem();
   if (!game.started || game.paused || game.finished) return;
 
-  // Award incremental calibration points once per node alignment & parallel lock
+ 
   nodes.forEach((node, idx) => {
     const key = `node_${idx}`;
     const nodeHits = rayPaths.filter((r) => r.points[idx + 1] && !r.points[idx + 1].clipped).length;
