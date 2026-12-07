@@ -924,9 +924,7 @@ function showBanner(msg, tone = "gold") {
   game.messageTone = tone;
 }
 
-/* =========================================================
-   SIMULATION UPDATE LOOP
-   ========================================================= */
+
 function update(delta) {
   // Subtle ambient dust motion even on menu
   ambientDust.forEach((d) => {
