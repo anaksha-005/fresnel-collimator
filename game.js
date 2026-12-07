@@ -588,7 +588,7 @@ function evaluateRaySet(traced, fogHitCount) {
   const aimScore = clamp(100 - centerError * 1.15, 0, 100);
   const targetScore = hitRatioScore * 0.55 + aimScore * 0.45;
 
-  // 4. Beam width narrowness bonus (excessively wide beam blurs aperture)
+  
   const widthScore = clamp(100 - Math.max(0, game.beamWidth - 10) * 4.5, 0, 100);
 
   const total = Math.round(
