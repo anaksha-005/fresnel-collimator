@@ -24,7 +24,7 @@ const ui = {
   bonus: $("bonusValue"),
   accuracy: $("accuracyValue"),
   parallelPill: $("parallelPill"),
-  alignment: $("alignmentText"),
+  alignment: $("alignmentPercent"),
   alignmentBar: $("alignmentBar"),
   parallelFeedback: $("parallelFeedback"),
   apertureFeedback: $("apertureFeedback"),
