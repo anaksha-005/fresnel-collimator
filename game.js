@@ -926,7 +926,7 @@ function showBanner(msg, tone = "gold") {
 
 
 function update(delta) {
-  
+
   ambientDust.forEach((d) => {
     d.x += d.vx * delta;
     d.y += d.vy * delta;
