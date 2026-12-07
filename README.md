@@ -1,6 +1,6 @@
 # G1027 – Fresnel Collimator
 
-A 2D HTML5 adventure puzzle game set in a coastal lighthouse. Players adjust optical prisms to align light rays and direct them into target apertures.
+A 2D lighthouse adventure puzzle game where players adjust optical prisms, align light rays, and overcome challenging visibility conditions.
 
 ## Game Details
 - **Genre:** Adventure
